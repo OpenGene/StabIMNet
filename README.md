@@ -5,9 +5,9 @@ the StabIMNet paper (*"StabIMNet improves reproducibility and clinical
 stratification in pMHC immunogenicity prediction"*), plus **one seed-42
 three-stage weight set** and a **small smoke dataset** to prove the pipeline runs
 end-to-end. The **full datasets, all remaining weights and the precomputed
-external-cohort predictions are NOT included** — see
-[`DATA_AND_WEIGHTS.md`](../ImmunoStruct-main/DATA_AND_WEIGHTS.md) in the sibling
-repo for the complete manifest and hosting plan.
+external-cohort predictions are NOT included** — this is a code-only package that
+ships the seed-42 weight set and a smoke dataset so the pipeline can be verified
+end-to-end.
 
 The paper's contributions are organized here into five experiment classes:
 
@@ -44,7 +44,7 @@ dimension matching the stage-1 weights), a `[phase1] transferred 14 VAE tensors`
 line, two training epochs, all 14 metrics printed, and a checkpoint under
 `results_smoke/opt_phase2/`. The metrics will be near chance (ROC ≈ 0.5) and the
 single-seed s.d. prints `nan` — both expected. Paper numbers require the full
-data + 5 seeds via the sibling repo.
+data + 5 seeds, which are outside this package.
 
 ---
 
@@ -125,11 +125,11 @@ Evaluation / aggregation:
   `cc=1.0`) configuration documented in Methods; the standard config is `cc=0`.
 - `aggregate_seeds.py` — mean ± s.d. across seeds (Table 1 / Table 2).
 
-> The faithful "Original" (`HybridModelv2`) IEDB baseline reproduction lives in
-> the sibling `ImmunoStruct-orig/ImmunoStruct-main/` repo; this package carries
-> the **StabIMNet** (`HybridModelOpt`) lineage plus the reference-baseline
-> comparison scripts (`eval_original_*.py`, `train_comparative_ImmunoCancer.py`)
-> needed for the Table 1 / Fig. 3 reference column.
+> The faithful "Original" (`HybridModelv2`) IEDB baseline reproduction is not
+> bundled; this package carries the **StabIMNet** (`HybridModelOpt`) lineage plus
+> the reference-baseline comparison scripts (`eval_original_*.py`,
+> `train_comparative_ImmunoCancer.py`) needed for the Table 1 / Fig. 3 reference
+> column.
 
 ---
 
@@ -141,10 +141,10 @@ defines a two-stage prioritization protocol from the binding prior.
 
 | Level | Cohort | StabIMNet script | Reference script | Paper |
 |---|---|---|---|---|
-| L1 | IEDB (in-distribution, held-out test) | `train_opt_phase2_paper.py` + `eval_opt_phase2_test.py` | sibling repo | Table 2 (L1); Table 1 (IEDB) |
-| L2 | ITSNdb (external neoantigen) | `eval_stabnet_itsndb.py` (`HybridModelOpt`, stage-2 presentation) | sibling repo | Table 2 (L2) |
-| L3 | TESLA 608 (external, T-cell-validated) | `eval_stabnet_tesla.py` (`HybridModelOpt_ComparativeSingle`) | sibling repo | Table 2 (L3); Table S6 |
-| L4 | NEPdb 9–11-mer (external neoantigen) | `analyze_nepdb_911.py` | sibling repo | Table 2 (L4) |
+| L1 | IEDB (in-distribution, held-out test) | `train_opt_phase2_paper.py` + `eval_opt_phase2_test.py` | not bundled | Table 2 (L1); Table 1 (IEDB) |
+| L2 | ITSNdb (external neoantigen) | `eval_stabnet_itsndb.py` (`HybridModelOpt`, stage-2 presentation) | not bundled | Table 2 (L2) |
+| L3 | TESLA 608 (external, T-cell-validated) | `eval_stabnet_tesla.py` (`HybridModelOpt_ComparativeSingle`) | not bundled | Table 2 (L3); Table S6 |
+| L4 | NEPdb 9–11-mer (external neoantigen) | `analyze_nepdb_911.py` | not bundled | Table 2 (L4) |
 
 The two-stage protocol (Table 3) — an MHCflurry binding-affinity prefilter followed
 by StabIMNet re-ranking, reported as recall@k / precision@k on TESLA / Tier1 /
@@ -160,9 +160,9 @@ NEPdb — is implemented by `eval_two_stage_pipeline.py`. Supporting analyses:
 
 > These scripts read **precomputed predictions and the external-cohort tables
 > (ITSNdb / TESLA / NEPdb / Tier1), which are NOT bundled**. Each script points
-> `_FULL_MAIN` at the sibling `../ImmunoStruct-main/` checkout; adjust it (or set
-> the relevant `--*-dir` / `--*-path` flags) to wherever the full data manifest
-> from `DATA_AND_WEIGHTS.md` is unpacked.
+> `_FULL_MAIN` at the full-data checkout on disk; adjust it (or set the relevant
+> `--*-dir` / `--*-path` flags) to wherever the full datasets and predictions are
+> unpacked.
 
 ---
 
@@ -179,7 +179,7 @@ length), in contrast to TESLA's precomputed consortium features:
   de-novo); incl. the MHCflurry sliding-window best-binding 8–11-mer extraction.
 
 These are pure numpy / pandas / sklearn scripts and read the same full external
-tables as §4 (`data/TESLA`, `data/NEPdb` under the sibling repo).
+tables as §4 (`data/TESLA`, `data/NEPdb`), which are not bundled.
 
 ---
 
@@ -196,8 +196,7 @@ All scripts in this section feed Table S8 (TCR-pMHC binding, VDJdb):
 | `run_tcr_multiseed.sh` | 5-seed launcher |
 
 The swap-decoy evaluation (honest negative control) is the paper's headline
-TCR result (Table S8); see `tcr/tcr_pmhc_results.md` in the sibling repo for the
-numbers.
+TCR result (Table S8).
 
 ---
 
@@ -217,8 +216,5 @@ the stage-1 weights load), and ≥5 HLA alleles.
 ## 8. Full reproduction
 
 The complete paper reproduction (all 5 seeds, all tables/figures, all sections)
-is orchestrated by [`reproduce_all.sh`](../ImmunoStruct-main/reproduce_all.sh) and
-documented in [`REPRODUCIBILITY.md`](../ImmunoStruct-main/REPRODUCIBILITY.md) in
-the sibling `ImmunoStruct-main/` repo. That path requires the full datasets,
-weights and precomputed external-cohort predictions enumerated in
-`DATA_AND_WEIGHTS.md`.
+requires the full datasets, all five seed-weight sets and the precomputed
+external-cohort predictions that are excluded from this code-only package.
