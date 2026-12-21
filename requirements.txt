@@ -1,0 +1,48 @@
+# StabIMNet reproducibility release — Python dependencies
+# Reference environment: Python 3.12, CUDA 12.4, NVIDIA A800 80-GB
+# (CPU works for the smoke test; ESMFold2 folding requires a CUDA GPU).
+#
+# Recommended install:
+#   conda create -n stabimnet python=3.12 pip -y
+#   conda activate stabimnet
+#   pip install -r requirements.txt
+#
+# For the exact CUDA 12.4 PyTorch wheel:
+#   pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu124
+#   pip install -r requirements.txt
+
+# --- Core deep learning ---
+torch==2.5.1
+torch-geometric==2.8.0.post1
+dgl==2.1.0
+numpy==1.26.4
+pandas==2.3.3
+scipy==1.17.1
+scikit-learn==1.9.0
+tqdm==4.69.1
+
+# --- Analysis / statistics / plotting ---
+lifelines==0.30.3
+matplotlib==3.11.1
+seaborn==0.13.2
+openpyxl==3.1.5
+wandb==0.28.1
+
+# --- Binding-affinity baseline (two-stage protocol / de-novo features) ---
+mhcflurry==2.2.1
+
+# --- ESMFold2 structure preprocessing (preprocessing/) ---
+# esm 3.3.0 comes from the Biohub GitHub repo; its pyproject pins the
+# Biohub transformers fork that provides transformers.models.esmfold2.
+# Pinned to the commit used for the paper's reference environment.
+esm @ git+https://github.com/Biohub/esm.git@main
+transformers @ git+https://github.com/Biohub/transformers.git@ef32577f55da19a4989cd7b22e004dc43a4998cb
+accelerate==1.14.0
+huggingface_hub==0.36.2
+safetensors==0.8.0
+tokenizers==0.22.2
+einops==0.8.2
+biopython==1.87
+biotite==1.7.1
+rdkit==2026.3.4
+pydantic==2.13.4
