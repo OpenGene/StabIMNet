@@ -23,7 +23,7 @@ are in `preprocessing/` (see §8).
 
 ---
 
-## 1. Deployment workflow (whole project)
+## 1. Deployment workflow 
 
 ```
 environment (§1.2) → weights (§1.3) → data (§1.4)
@@ -33,7 +33,7 @@ environment (§1.2) → weights (§1.3) → data (§1.4)
 
 ### 1.1 Hardware and disk
 
-- Linux with an NVIDIA GPU (CUDA 12.4; reference: A800 80 GB). CPU is
+- Linux with an NVIDIA GPU (CUDA 12.4). CPU is
   sufficient for the smoke test and for the numpy/sklearn feature scripts.
 - Disk: ~26 GB for the ESMFold2/ESMC-6B checkpoints (only needed if structure
   prediction is run), ~0.8 GB for the bundled model weights, ~21 MB for
@@ -176,7 +176,7 @@ data + 5 seeds, which are outside this package.
 ## 3. Directory layout
 
 ```
-ImmunoStruct_release/
+StabIMNet/
 ├── requirements.txt             # pinned Python dependencies (pip)
 ├── environment.yml              # conda environment (python 3.12 + pip deps)
 ├── build_smoke_data.py          # rebuilds data_smoke/ from the full IEDB tree
