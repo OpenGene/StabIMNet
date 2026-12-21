@@ -51,10 +51,10 @@ data + 5 seeds, which are outside this package.
 ## 2. Directory layout
 
 ```
-ImmunoStruct_release/
+StabIMNet/
 ├── build_smoke_data.py          # rebuilds data_smoke/ from the full IEDB tree
 ├── run_smoke.sh                 # end-to-end stage-2 smoke run
-├── weights/                     # ONE seed-42 three-stage weight set
+├── weights/                     # weights on https://doi.org/10.5281/zenodo.25487497
 │   ├── stage1_vae_presentation.pt   # Phase-1 VAE (presentation, vae_presentation_vae.pt)
 │   ├── stage2_iedb_seed42.pt        # Phase-2 IEDB (opt_phase2_seed42_best.pt)
 │   └── stage3_cedar_seed42.pt       # Phase-3 CEDAR (opt_phase3_seed42_best.pt)
