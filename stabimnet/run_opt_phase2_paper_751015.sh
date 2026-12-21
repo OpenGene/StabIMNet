@@ -6,7 +6,7 @@
 # left untouched.
 set -euo pipefail
 
-ESP="/public/home/lifex/pengxj/miniconda3/envs/esm/bin/python"
+ESP="${ESP:-python}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT"
 mkdir -p results

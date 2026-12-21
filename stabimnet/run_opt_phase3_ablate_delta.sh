@@ -12,7 +12,7 @@
 # within a variant the 5 seeds spread across 4 GPUs via (seed-42)%4.
 set -euo pipefail
 
-ESP="/public/home/lifex/pengxj/miniconda3/envs/esm/bin/python"
+ESP="${ESP:-python}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT"
 mkdir -p results
