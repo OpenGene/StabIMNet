@@ -65,7 +65,7 @@ python -c "from esm.models.esmfold2 import ESMFold2InputBuilder; from transforme
 - `weights_5seed/` contains the full five-seed weight set (16 checkpoints:
   stage-1 VAE, stage-2 IEDB seeds 42–46, stage-3 CEDAR seeds 42–46, stage-3
   clinical seeds 42–46) with `MANIFEST.tsv` and `SHA256SUMS`; it is also
-  archived on Zenodo: https://doi.org/10.5281/zenodo.25487497. The smoke test
+  archived on Zenodo: https://doi.org/10.5281/zenodo.25496068. The smoke test
   uses the seed-42 checkpoints from this directory
   (`stage1_vae/stage1_vae_presentation.pt`,
   `stage2_iedb/opt_phase2_seed42_best.pt`,
